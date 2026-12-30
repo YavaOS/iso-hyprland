@@ -1,0 +1,10 @@
+# remove from airootfs!
+[Trigger]
+Operation = Install
+Type = Package
+Target = yavaos-hyprland-git
+
+[Action]
+Description = Populate the Hyprland live account...
+When = PostTransaction
+Exec = /usr/bin/bash -c "install -d /home/yavaos && cp -a /etc/skel/. /home/yavaos/ && chown -hR 1000:1000 /home/yavaos"

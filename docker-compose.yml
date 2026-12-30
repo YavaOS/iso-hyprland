@@ -1,0 +1,13 @@
+name: yavaos
+services:
+  build_iso:
+    network_mode: host
+    privileged: true
+    build: .
+    volumes:
+      - ./:/yavaos:ro
+      - ../iso-common:/iso-common:ro
+      - ../repo:/root/yavaos/repo:ro
+      - ../pacman_cache:/var/cache/pacman/pkg
+      - ../pacman_sync/iso-hyprland:/pacman-sync
+      - ./build:/output

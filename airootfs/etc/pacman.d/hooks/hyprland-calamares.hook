@@ -1,0 +1,10 @@
+# remove from airootfs!
+[Trigger]
+Operation = Install
+Type = Package
+Target = yavaos-calamares-git
+
+[Action]
+Description = Configure Calamares for Hyprland...
+When = PostTransaction
+Exec = /usr/bin/sed -i -e s/startkde/Hyprland/ -e s/plasma/hyprland-uwsm/ /etc/calamares/modules/displaymanager.conf
